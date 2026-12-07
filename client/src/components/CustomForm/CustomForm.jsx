@@ -112,7 +112,7 @@ const CustomForm = () => {
               {errors.birthdate && <span className="custom-form__input-error">{errors.birthdate.message}</span>}
             </fieldset>
           </div>
-          <div className="custom-form__row">
+          {/* <div className="custom-form__row">
             <fieldset className="custom-form__fieldset col-6">
               <label className="custom-form__label" htmlFor="phone">
                 Telefoonnummer
@@ -143,7 +143,7 @@ const CustomForm = () => {
               />
               {errors.email && <span className="custom-form__input-error">{errors.email.message}</span>}
             </fieldset>
-          </div>
+          </div> */}
           <div className="custom-form__row">
             <fieldset className="custom-form__fieldset col-6">
               <label className="custom-form__label" htmlFor="school">
@@ -200,6 +200,21 @@ const CustomForm = () => {
                 Heb je voorkeuren, zoals dat je samen met iemand in een groepje wil. Geef het dan hier aan. Dan houden
                 we daar zoveel mogelijk rekening mee.
               </span>
+            </fieldset>
+          </div>
+          <div className="custom-form__row">
+            <fieldset className="custom-form__fieldset col-12">
+              <label className="custom-form__label" htmlFor="team-leader">
+                Naam teambegeleider
+              </label>
+              <input
+                id="team-leader"
+                placeholder="Teambegeleider"
+                type="text"
+                className={`custom-form__textarea ${errors.teamLeader ? "custom-form__input--error" : ""}`}
+                {...register("teamLeader")}
+              />
+              {errors.teamLeader && <span className="custom-form__input-error">{errors.teamLeader.message}</span>}
             </fieldset>
           </div>
           <div>

@@ -50,7 +50,7 @@ const App = () => {
         <Route path="/nieuws" exact element={<AllNews />} />
         <Route path="/trainingsschema" exact element={<TrainingScheme />} />
         <Route path="/nieuws/:slug" exact element={<SlugPage />} />
-        <Route path="/schoolkorfbal-26" exact element={<CustomPage />} />
+        <Route path="/schoolkorfbal-27" exact element={<CustomPage />} />
         <Route path="/aanmelden-kamp" exact element={<RegisterKamp />} />
 
         <Route path="/:slug" element={<SlugPage />} />
