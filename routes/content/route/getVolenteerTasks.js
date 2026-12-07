@@ -3,12 +3,8 @@ const router = express.Router();
 const axios = require("axios");
 const { DateTime } = require("luxon");
 
-const {
-  getSportLinkVolenteer,
-} = require("../../../controllers/getSportLinkVolenteer");
-const {
-  createMonthsWithEventsCalendar,
-} = require("../../../controllers/createCalendar");
+const { getSportLinkVolenteer } = require("../../../controllers/getSportLinkVolenteer");
+const { createMonthsWithEventsCalendar } = require("../../../controllers/createCalendar");
 require("dotenv").config();
 
 const host =
@@ -62,13 +58,12 @@ router.get("/", async (req, res) => {
 
   async function processTask(task, volunteerType, isSameEvent) {
     const fetchedArray = await getSportLinkVolenteer(volunteerType);
-
     // Filter matching items
     const matchingItems = fetchedArray.filter(
       (item) =>
         task.date === item.datumvanaf.split("T")[0] &&
         task.timeFrom === item.tijdvanaf &&
-        task.timeTill === item.tijdtot
+        task.timeTill === item.tijdtot,
     );
 
     if (matchingItems.length > 0) {
@@ -84,8 +79,8 @@ router.get("/", async (req, res) => {
                 t.person === item.naam &&
                 t.date === task.date &&
                 t.timeFrom === task.timeFrom &&
-                t.timeTill === task.timeTill
-            )
+                t.timeTill === task.timeTill,
+            ),
         );
 
         if (unusedItem) {
@@ -120,7 +115,7 @@ router.get("/", async (req, res) => {
             await processTask(task, 82, true);
             break;
         }
-      })
+      }),
     );
     const year = createMonthsWithEventsCalendar(strapiData);
 

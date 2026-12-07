@@ -1,4 +1,3 @@
-const express = require("express");
 const axios = require("axios");
 require("dotenv").config();
 
@@ -14,6 +13,7 @@ async function getSportLinkVolenteer(volenteerId) {
         },
       }
     );
+    console.log(response.data)
     return response.data;
   } catch (error) {
     console.error("Error fetching data:", error.message);
