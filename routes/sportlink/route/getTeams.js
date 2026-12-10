@@ -1,24 +1,14 @@
 const express = require("express");
 const router = express.Router({ mergeParams: true });
-const axios = require("axios");
-const cache = require("../../../modules/cache");
-const { CustomError, NotFoundError } = require("../../../modules/error");
+const { getSportlinkData, SPORTLINK_ERROR_MESSAGE } = require("../../../modules/sportlink");
 require("dotenv").config();
 
 router.get("/", async (req, res, next) => {
+  const { sort } = req.params;
   try {
-    const response = await axios.get(
-      `https://data.sportlink.com/teams?client_id=${process.env.SPORTLINK_ID}&spelsoort=ve`,
-      {
-        method: "GET",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "*/*",
-        },
-      }
-    );
+    const teamsData = await getSportlinkData("teams", { spelsoort: sort });
     let teams = [];
-    response.data.forEach((team) => {
+    teamsData.forEach((team) => {
       let obj = {
         teamcode: team.teamcode,
         teamnaam: team.teamnaam,
@@ -31,7 +21,7 @@ router.get("/", async (req, res, next) => {
     return res.status(200).json(teams);
   } catch (error) {
     console.error("Error fetching data:", error.message);
-    return new Error("Error fetching data");
+    return res.status(502).json({ error: SPORTLINK_ERROR_MESSAGE });
   }
 });
 

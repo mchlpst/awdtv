@@ -5,6 +5,7 @@ const { DateTime } = require("luxon");
 
 const { getSportLinkVolenteer } = require("../../../controllers/getSportLinkVolenteer");
 const { createMonthsWithEventsCalendar } = require("../../../controllers/createCalendar");
+const { SPORTLINK_ERROR_MESSAGE } = require("../../../modules/sportlink");
 require("dotenv").config();
 
 const host =
@@ -90,33 +91,41 @@ router.get("/", async (req, res) => {
     }
   }
   if (strapiData) {
-    await Promise.all(
-      strapiData.map(async (task) => {
-        switch (task.type) {
-          case "Scheidsrechtersdienst":
-            await processTask(task, 22, false);
-            break;
-          case "Bardienst-1":
-            await processTask(task, 1, false);
-            break;
-          case "Bardienst-2":
-            await processTask(task, 61, true);
-            break;
-          case "Bardienst-3":
-            await processTask(task, 62, true);
-            break;
-          case "Zaaldienst":
-            await processTask(task, 21, false);
-            break;
-          case "Bardienst-2-pers":
-            await processTask(task, 81, true);
-            break;
-          case "Bardienst-3-pers":
-            await processTask(task, 82, true);
-            break;
-        }
-      }),
-    );
+    try {
+      await Promise.all(
+        strapiData.map(async (task) => {
+          switch (task.type) {
+            case "Scheidsrechtersdienst":
+              await processTask(task, 22, false);
+              break;
+            case "Bardienst-1":
+              await processTask(task, 1, false);
+              break;
+            case "Bardienst-2":
+              await processTask(task, 61, true);
+              break;
+            case "Bardienst-3":
+              await processTask(task, 62, true);
+              break;
+            case "Zaaldienst":
+              await processTask(task, 21, false);
+              break;
+            case "Bardienst-2-pers":
+              await processTask(task, 81, true);
+              break;
+            case "Bardienst-3-pers":
+              await processTask(task, 82, true);
+              break;
+          }
+        }),
+      );
+    } catch (error) {
+      console.error(
+        "Error fetching Sportlink data:",
+        error.cause?.message || error.message,
+      );
+      return res.status(502).json({ error: SPORTLINK_ERROR_MESSAGE });
+    }
     const year = createMonthsWithEventsCalendar(strapiData);
 
     return res.json(year);
